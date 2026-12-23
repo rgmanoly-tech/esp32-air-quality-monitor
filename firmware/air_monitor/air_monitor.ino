@@ -7,5 +7,5 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   Serial.println("ESP32 is running");
-  delay(1000); // this speeds up the simulation
+  delay(1000); // wait 1 second
 }
