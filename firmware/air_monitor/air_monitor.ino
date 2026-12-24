@@ -1,11 +1,23 @@
+#include <DHT.h>
+
+const int DHT_PIN = 15; // Temperature and Humidity Sensor
+const int GAS_PIN = 34; // Gas Sensor Stand in
+const int DUST_PIN = 35; // Dust Sensor Stand in
+
+DHT dht(DHT_PIN, DHT22);
+
 void setup() {
-  // put your setup code here, to run once:
   Serial.begin(115200);
-  Serial.println("Air Quality Monitor Starting!");
+  dht.begin();
+  Serial.println("time_ms, temp_C, humidity, gas_raw, dust_raw");
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-  Serial.println("ESP32 is running");
-  delay(1000); // wait 1 second
+  float tempC = dht.readTemperature();
+  float hum = dht.readHumidity();
+  int gas = analogRead(GAS_PIN); // 0 to 4095
+  int dust = analogRead(DUST_PIN); // 0 to 4095
+
+  Serial.printf("%lu,%.1f,%.1f,%d,%d\n", millis(), tempC, hum, gas, dust);
+  delay(2000);
 }
